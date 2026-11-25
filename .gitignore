@@ -33,6 +33,8 @@ Thumbs.db
 /artifacts/**/*
 !/artifacts/**/
 !/artifacts/**/.gitkeep
+# Keep entire isolated environments local, even their nested .gitkeep files.
+/artifacts/environments/
 
 # Requirements files
 docs/requirements/

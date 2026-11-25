@@ -7,6 +7,18 @@ name = "rydberg-qrc-pinn"
 version = "0.1.0"
 description = "Fixed Rydberg reservoir features for physics-informed Black-Scholes experiments"
 readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scipy>=1.13.1",
+    "PyYAML>=6",
+    # Sagittarius MWIS tests use the PuLP 3.x cat= and CBC API.
+    "pulp>=3.3.0,<4",
+    "sagittarius-py @ git+https://github.com/Ouyxw/Sagittarius.git@89ceac39181235a34d4b11501068c736f2e31ed8#subdirectory=sagittarius_py",
+]
+
+[dependency-groups]
+dev = ["pytest", "twine"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}

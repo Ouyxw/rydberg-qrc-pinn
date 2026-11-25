@@ -1,4 +1,7 @@
-"""M-1：环境、CPU/GPU 与求解器基准。
+"""M-1 CLI. Run with ``uv run python experiments/m_minus1_runtime.py --help``."""
 
-规划骨架：具体实现待对应里程碑开发。
-"""
+from qrc_pinn.benchmark.prerequisite_verification import main
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
