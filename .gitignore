@@ -33,3 +33,6 @@ Thumbs.db
 /artifacts/**/*
 !/artifacts/**/
 !/artifacts/**/.gitkeep
+
+# Requirements files
+docs/requirements/
