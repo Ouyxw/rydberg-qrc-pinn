@@ -174,16 +174,20 @@ def refresh_manifest(run_dir):
         'config_sha256': digest(run_dir / 'config.yaml'), 'files': files})
 
 
-def supervise(run_dir, label, command, timeout, cwd=None):
+def supervise(run_dir, label, command, timeout, cwd=None, *,
+              total_budget_seconds=7200, deadline_epoch=None, julia_project=None,
+              extra_source_files=()):
     run_dir = Path(run_dir).resolve()
     metrics_path = run_dir / 'metrics.json'
     metrics = json.loads(metrics_path.read_text())
     if any(item['label'] == label for item in metrics['commands']):
         raise ValueError(f'Duplicate label: {label}')
     used = sum(row['wall_time_s'] for row in metrics['commands'])
-    remaining = 7200 - metrics.get('prior_command_wall_time_s', 0.) - used
+    remaining = total_budget_seconds - metrics.get('prior_command_wall_time_s', 0.) - used
+    if deadline_epoch is not None:
+        remaining = min(remaining, deadline_epoch - time.time())
     if remaining <= 0:
-        raise RuntimeError('Cumulative 120 minute command budget exhausted')
+        raise RuntimeError('Command budget exhausted (cumulative limit or absolute deadline)')
     timeout = min(timeout, remaining)
     available = memory_available()
     baseline = gpu_memory()
@@ -196,6 +200,7 @@ def supervise(run_dir, label, command, timeout, cwd=None):
                     ROOT / 'configs/m_minus1.yaml', Path(__file__),
                     ROOT / 'experiments/m_minus1_runtime.py',
                     ROOT / 'src/qrc_pinn/benchmark/prerequisite_cases.py']
+    source_files.extend(Path(p) for p in extra_source_files)
     sources = {}
     for path in source_files:
         if path.exists():
@@ -220,7 +225,8 @@ def supervise(run_dir, label, command, timeout, cwd=None):
     for name in ('PYTHON_JULIACALL_PROJECT', 'PYTHON_JULIACALL_EXE',
                  'PYTHON_JULIACALL_BINDIR', 'PYTHON_JULIAPKG_PROJECT'):
         env.pop(name, None)
-    env['PYTHON_JULIAPKG_PROJECT'] = str(ROOT / 'artifacts/environments/m_minus1/julia')
+    env['PYTHON_JULIAPKG_PROJECT'] = str(
+        julia_project or ROOT / 'artifacts/environments/m_minus1/julia')
     env['PYTHON_JULIAPKG_EXE'] = str(Path.home() / '.juliaup/bin/julia')
     start = time.monotonic()
     peak = 0

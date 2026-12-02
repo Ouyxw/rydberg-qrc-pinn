@@ -283,6 +283,10 @@ uv run python experiments/m_minus1_runtime.py formal-suite --run-dir "$RUN"
 - 后续有限差分二阶导数仍须独立校准，不能由动力学布居误差直接推定。
 - 向上游反馈 NOTICE 一致性和 CUDA 观测路径的性能线索；修复不包含在本次范围内。
 
+### 8.3 后续复测（不改写本报告历史结论）
+
+2026-12-01 的 [Sagittarius V1.0.12 分级耗时复测](m_minus1_v1_0_12_scaling_report.md)已完成：16/20 原子 **reduced-basis** CPU/CUDA 均完成并通过同模型数值对照；4/8/12 原子 full/reduced 截断偏差约 0.165–0.167。该复测没有运行 16/20 原子 full-space CUDA，不能据此将本报告的 full-space 超时/未运行项改为通过，也不能将缩减模型视为原完整模型的高精度替代。
+
 ## 9. 最终结论
 
 **M-1：通过，但能力受限。** 已具备继续推进解析数学参考、经典基线及后续 4/8 原子量子闭环的可信运行基础。
