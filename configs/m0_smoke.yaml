@@ -1,0 +1,46 @@
+# Confirmed scope: pipeline verification only; NOT M0 scientific acceptance.
+purpose: smoke
+finance:
+  K: 50.0
+  r: 0.05
+  sigma: 0.2
+  T: 1.0
+  s_max: 3.0
+sampling:
+  n_collocation: 32
+  n_initial: 16
+  n_boundary_each: 8
+  grid_shape: [16, 8]
+  n_test_sobol: 32
+  train_seed: 2026
+  test_seed: 2027
+model:
+  hidden_layers: [32, 32, 32, 32]
+  dtype: float64
+  device: cpu
+training:
+  seeds: [0]
+  threads: 1
+  adam_steps: 5
+  adam_lr: 0.001
+  lbfgs_max_iter: 3
+  lbfgs_max_eval: 10
+  lbfgs_history_size: 20
+  lbfgs_tolerance_grad: 1.0e-9
+  lbfgs_tolerance_change: 1.0e-12
+  weights: {pde: 1.0, initial: 10.0, boundary: 10.0}
+  timeout_seconds: 180
+evaluation:
+  batch_size: 256
+  near_strike: [0.9, 1.1]
+  near_expiry: 0.05
+  smooth_gamma: {s_min: 0.5, s_max: 2.5, tau_min: 0.05}
+  # Diagnostic tolerances only, not scientific acceptance thresholds.
+  price_slack: 1.0e-8
+  delta_slack: 1.0e-8
+  gamma_slack: 1.0e-8
+acceptance:
+  price_relative_l2: 0.01
+  price_rule: null
+  delta_rmse_max: null
+  smooth_gamma_rmse_max: null

@@ -17,6 +17,23 @@ dependencies = [
     "sagittarius-py @ git+https://github.com/Ouyxw/Sagittarius.git@89ceac39181235a34d4b11501068c736f2e31ed8#subdirectory=sagittarius_py",
 ]
 
+[project.optional-dependencies]
+m0 = [
+    "torch>=2.6,<3",
+    "deepxde>=1.13,<2",
+    "pandas>=2.2",
+    "pyarrow>=18",
+    "psutil>=6",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
 [dependency-groups]
 dev = ["pytest", "twine"]
 

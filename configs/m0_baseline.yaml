@@ -1,0 +1,49 @@
+# PROPOSED formal defaults: not executed or scientifically validated.
+# Before formal execution, review budget/tolerances and fill acceptance nulls.
+# These are separate from the confirmed smoke-test configuration.
+purpose: formal
+finance:
+  K: 50.0
+  r: 0.05
+  sigma: 0.2
+  T: 1.0
+  s_max: 3.0
+sampling:
+  n_collocation: 2048
+  n_initial: 256
+  n_boundary_each: 128
+  grid_shape: [256, 128]
+  n_test_sobol: 2048
+  train_seed: 2026
+  test_seed: 2027
+model:
+  hidden_layers: [32, 32, 32, 32]
+  dtype: float64
+  device: cpu
+training:
+  seeds: [0, 1, 2, 3, 4]
+  threads: 1
+  adam_steps: 5000
+  adam_lr: 0.001
+  lbfgs_max_iter: 1000
+  lbfgs_max_eval: 1250
+  lbfgs_history_size: 50
+  lbfgs_tolerance_grad: 1.0e-9
+  lbfgs_tolerance_change: 1.0e-12
+  weights: {pde: 1.0, initial: 10.0, boundary: 10.0}
+  timeout_seconds: 3600
+evaluation:
+  batch_size: 1024
+  near_strike: [0.9, 1.1]
+  near_expiry: 0.05
+  smooth_gamma: {s_min: 0.5, s_max: 2.5, tau_min: 0.05}
+  price_slack: 1.0e-8
+  delta_slack: 1.0e-8
+  gamma_slack: 1.0e-8
+acceptance:
+  price_relative_l2: 0.01
+  # Choose every_seed or mean, before examining final test results.
+  price_rule: null
+  # Set physical-Delta RMSE and physical-Gamma RMSE limits before formal runs.
+  delta_rmse_max: null
+  smooth_gamma_rmse_max: null
